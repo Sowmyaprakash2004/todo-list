@@ -1,0 +1,21 @@
+{
+  "name": "hono-todo-backend",
+  "version": "1.0.0",
+  "description": "Todo List Backend using Hono Framework and Node.js",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "keywords": ["hono", "todo", "node", "javascript", "backend"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "hono": "^4.0.0",
+    "@hono/node-server": "^1.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

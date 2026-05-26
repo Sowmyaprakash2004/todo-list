@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Premium Todo Experience</title>
+  
+  <!-- Import Outfit google font for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Import custom style sheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Header Area -->
+    <header class="app-header">
+      <div class="header-logo">
+        <span class="logo-icon">✓</span>
+        <h1 class="logo-text">TaskFlow</h1>
+      </div>
+      <p class="header-tagline">Streamline your daily tasks with precision</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-main">
+      
+      <!-- Creator Form Card -->
+      <section class="creator-card">
+        <h2 class="section-title">Create New Task</h2>
+        <div class="form-group">
+          <input 
+            type="text" 
+            id="todoTitle" 
+            class="input-field" 
+            placeholder="What is your next focus? (e.g. Design homepage)"
+            maxlength="80"
+            autocomplete="off"
+          >
+        </div>
+        <div class="form-group">
+          <textarea 
+            id="todoDesc" 
+            class="textarea-field" 
+            placeholder="Add specific details or description (optional)..."
+            rows="2"
+            maxlength="300"
+          ></textarea>
+        </div>
+        <button id="addBtn" class="btn btn-primary">
+          <span class="btn-icon-plus">+</span> Add Task
+        </button>
+      </section>
+
+      <!-- Alert Message Box -->
+      <div id="messageBox" class="alert-box" style="display: none;"></div>
+
+      <!-- Todo List Section -->
+      <section class="list-section">
+        <div class="list-header">
+          <h2 class="section-title">Your Tasks</h2>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingBox" class="loading-container" style="display: none;">
+          <div class="spinner-ring"></div>
+          <span class="loading-text">Fetching tasks from server...</span>
+        </div>
+
+        <!-- Empty State Container -->
+        <div id="emptyBox" class="empty-container" style="display: none;">
+          <div class="empty-visual">🎯</div>
+          <h3>All caught up!</h3>
+          <p>No tasks found. Relax or add a new task above to start your flow.</p>
+        </div>
+
+        <!-- Dynamic List of Cards -->
+        <div id="todosList" class="cards-list"></div>
+      </section>
+
+      <!-- Dashboard Statistics Section -->
+      <section class="stats-dashboard">
+        <div class="stat-card">
+          <span class="stat-label">Total Tasks</span>
+          <div id="statTotal" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Completed</span>
+          <div id="statComplete" class="stat-value text-success">0</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Pending</span>
+          <div id="statPending" class="stat-value text-warning">0</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="app-footer">
+      <p>TaskFlow &copy; 2026 &bull; Crafted with Hono Backend &amp; Vanilla JS</p>
+    </footer>
+  </div>
+
+  <!-- Edit Todo Modal Overlay -->
+  <div id="editModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Edit Task Details</h3>
+        <button id="closeModal" class="btn-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="editTitle" class="form-label">Task Title</label>
+          <input 
+            type="text" 
+            id="editTitle" 
+            class="input-field" 
+            placeholder="Modify task title..."
+            maxlength="80"
+          >
+        </div>
+        <div class="form-group">
+          <label for="editDesc" class="form-label">Task Description</label>
+          <textarea 
+            id="editDesc" 
+            class="textarea-field" 
+            placeholder="Modify task description..."
+            rows="3"
+            maxlength="300"
+          ></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelBtn" class="btn btn-secondary">Cancel</button>
+        <button id="saveBtn" class="btn btn-primary">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core JavaScript script file -->
+  <script src="script.js"></script>
+</body>
+</html>
